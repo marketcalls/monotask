@@ -8,7 +8,6 @@
       "developmentClient": true,
       "distribution": "internal"
     },
-
     "preview": {
       "distribution": "internal",
       "android": {
@@ -18,17 +17,16 @@
         "simulator": true
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://replace-with-your-hosted-api"
+        "EXPO_PUBLIC_API_URL": "https://10ftwfjj-8090.inc1.devtunnels.ms"
       }
     },
-
     "production": {
       "autoIncrement": true,
       "android": {
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://replace-with-your-hosted-api"
+        "EXPO_PUBLIC_API_URL": "https://10ftwfjj-8090.inc1.devtunnels.ms"
       }
     }
   },

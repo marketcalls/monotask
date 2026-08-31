@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Monotask",
-    "slug": "monotask",
+    "slug": "rajandran",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -30,6 +30,15 @@
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
-    "plugins": ["expo-router"]
+    "plugins": [
+      "expo-router"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "4cb3d60a-cd12-4977-a379-d1e8a4b42741"
+      }
+    },
+    "owner": "rajandrans-team"
   }
 }

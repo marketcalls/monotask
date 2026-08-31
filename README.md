@@ -162,3 +162,58 @@ and in UTC (`models.utcnow`, `models.to_naive_utc`). The client appends `Z`
 before parsing (`lib/dates.parseApiDate`) and does day grouping in local time.
 Mixing naive and aware datetimes raises at runtime, so keep to that convention
 when adding fields.
+
+## Building standalone apps
+
+`expo-doctor` passes 18/18, so the project itself is build-ready. Builds run on
+EAS (Expo's cloud), because neither platform can be built from this machine:
+Android needs the Android SDK and a JDK 17 or 21 (Java 25 is too new for the
+Gradle plugin), and iOS can only be compiled on macOS with Xcode.
+
+### One-time setup
+
+```bash
+cd mobile
+npx eas login          # free Expo account, interactive
+npx eas init           # links the project, writes extra.eas.projectId
+```
+
+### Point the build at a real API first
+
+This matters more than the build command. A standalone app has no Expo dev
+server to ask, so whatever `EXPO_PUBLIC_API_URL` holds at build time is compiled
+into the binary permanently. A dev tunnel URL will stop working the moment the
+tunnel closes, leaving an app that opens and then fails every login.
+
+Deploy the backend somewhere with a stable address, then set that URL in the
+`env` block of each profile in `eas.json`, replacing
+`https://replace-with-your-hosted-api`.
+
+### Android APK
+
+```bash
+npx eas build --platform android --profile preview
+```
+
+The `preview` profile produces an installable `.apk` (rather than the `.aab`
+Play Store bundle that `production` builds). EAS generates and stores the signing
+keystore for you. When it finishes you get a download link that can be shared
+directly, and the file sideloads onto any Android device.
+
+### iOS
+
+```bash
+npx eas build --platform ios --profile production
+```
+
+This one has a hard prerequisite: an **Apple Developer Program membership**
+(99 USD per year). Apple does not allow installing a compiled app on a physical
+device without a signed provisioning profile tied to a paid account. Options:
+
+- **TestFlight** — best for a group. Upload the build, invite testers by email.
+- **Ad hoc** — every test device's UDID must be registered first.
+- **Simulator build** — `--profile preview` sets `ios.simulator`, which needs no
+  Apple account, but the result only runs in the iOS Simulator on a Mac.
+
+Without a paid Apple account, Expo Go remains the only way to put this on a
+real iPhone.

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Build output
+mobile/dist/
+mobile/.expo/
+*.hbc
+
+# Local environment and data
+.env
+.env.local
+*.db
+*.db-wal
+*.db-shm
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+*.log
